@@ -267,7 +267,7 @@ jobs:
                   reload(false)
               }
 
-              private fun setChannels(c: List<Channel>) {
+              private fun applyChannels(c: List<Channel>) {
                   channels = c
                   live = c.filter { it.kind == Kind.LIVE }
                   ppv = c.filter { it.kind == Kind.PPV }
@@ -277,7 +277,7 @@ jobs:
                   viewModelScope.launch {
                       loading = true; error = null
                       try {
-                          epg = Repo.load(getApplication(), refresh, { setChannels(it) }, { status = it })
+                          epg = Repo.load(getApplication(), refresh, { applyChannels(it) }, { status = it })
                       } catch (e: Exception) { error = e.message ?: "Couldn't load the playlist" }
                       status = ""
                       loading = false
